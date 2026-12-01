@@ -81,11 +81,11 @@ public/assets/          # Afbeeldingen van de site (lowercase, gecomprimeerd)
 
 ## Ontwikkelsetup
 
-Deze repository is opgezet als een Next.js 15 App Router app met static export. Er is op dit moment geen database, geen server-side runtime en geen verplichte `.env` nodig om lokaal te kunnen ontwikkelen.
+Deze repository is opgezet als een Next.js 16 App Router app met static export. Er is op dit moment geen database, geen server-side runtime en geen verplichte `.env` nodig om lokaal te kunnen ontwikkelen.
 
 ### Wat je lokaal nodig hebt
 
-- Node.js 18+  (bij voorkeur een recente LTS-versie)
+- Node.js 20.9+  (vereist door Next.js 16; bij voorkeur een recente LTS-versie)
 - npm
 - Git
 
