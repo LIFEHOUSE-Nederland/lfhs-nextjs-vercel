@@ -85,7 +85,7 @@ Deze repository is opgezet als een Next.js 16 App Router app met static export. 
 
 ### Wat je lokaal nodig hebt
 
-- Node.js 20.9+  (vereist door Next.js 16; bij voorkeur een recente LTS-versie)
+- Node.js 22 LTS (vanaf 22.13, aanbevolen voor Next.js en de linttooling)
 - npm
 - Git
 
