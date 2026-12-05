@@ -2,27 +2,31 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { drawerItems, site } from "@/content/site";
-import { CloseIcon } from "./icons";
+import { drawerItems } from "@/content/site";
+import { ArrowUpRightIcon, CloseIcon } from "./icons";
 import styles from "./Drawer.module.css";
 
 type DrawerProps = {
   open: boolean;
   onClose: () => void;
+  activeSection?: string;
 };
 
-export default function Drawer({ open, onClose }: DrawerProps) {
+export default function Drawer({ open, onClose, activeSection }: DrawerProps) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Escape sluit het menu; body-scroll blijft vergrendeld zolang het open is.
+  // Escape sluit het menu; scroll van de pagina blijft vergrendeld zolang het open is.
   useEffect(() => {
     if (!open) return;
 
+    panelRef.current?.scrollTo({ top: 0 });
     closeRef.current?.focus();
 
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -49,12 +53,14 @@ export default function Drawer({ open, onClose }: DrawerProps) {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
     };
   }, [open, onClose]);
 
   return (
     <div
+      id="site-drawer"
       className={`${styles.drawer} ${open ? styles.open : ""}`}
       role="dialog"
       aria-modal="true"
@@ -80,23 +86,24 @@ export default function Drawer({ open, onClose }: DrawerProps) {
         </div>
 
         <nav className={styles.nav} aria-label="Volledig menu">
-          {drawerItems.map((item, index) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={onClose}
-              {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
-            >
-              <span className={styles.n}>{String(index + 1).padStart(2, "0")}</span>
-              {item.label}
-            </a>
-          ))}
+          {drawerItems.map((item, index) => {
+            const isActive = Boolean(activeSection && item.href === `#${activeSection}`);
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={onClose}
+                className={isActive ? styles.active : undefined}
+                aria-current={isActive ? "true" : undefined}
+                {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+              >
+                <span className={styles.n}>{String(index + 1).padStart(2, "0")}</span>
+                <span>{item.label}</span>
+                {item.external ? <ArrowUpRightIcon className={styles.extIcon} /> : null}
+              </a>
+            );
+          })}
         </nav>
-
-        <div className={styles.foot}>
-          <span>{site.email}</span>
-          <span>{site.shortAddress}</span>
-        </div>
       </aside>
     </div>
   );
