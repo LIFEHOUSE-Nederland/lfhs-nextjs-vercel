@@ -210,7 +210,7 @@ export type Social = {
 export const socials: Social[] = [
   {
     platform: "YouTube",
-    handle: "LIFEHOUSE Nederland",
+    handle: "LIFEHOUSE Amsterdam",
     sub: "Zondagdienst livestream volgen en terugzien",
     href: site.livestreamUrl,
   },

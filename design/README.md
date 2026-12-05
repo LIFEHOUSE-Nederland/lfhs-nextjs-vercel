@@ -79,9 +79,9 @@ Gebruik CSS Modules of Tailwind (met de tokens hieronder als theme). Klassenamen
 ### 01 · de dienst (`#dienst`) — "elke zondag, *10:30u.*"
 - Grid `1.1fr .9fr`, gap 64 (≤980px 1 kolom).
 - Links definitielijst (label 160px kolom, uppercase 13px #777; waarde 500 18px, sub 14px #888): Locatie, Adres, Aanvang, Parkeren, Live (YouTube-link).
-- Rechts fotokaart `dienst-3.JPG`, aspect 5/6, radius 18, hover zoom 1.02→1.06 (.8s). Badge linksboven: wit pill met rode live-dot "Live op zondag".
+- Rechts fotokaart `dienst-3.JPG`, aspect 5/6, radius 18, hover zoom 1.02→1.06 (.8s). Badge linksboven: wit pill met rode live-dot "Live op zondag". De hele kaart linkt naar de livestream, extern in nieuw tabblad.
 
-### 02 · over ons (`#over-ons`) — "een familie onmisbaar voor *haar omgeving.*"
+### 02 · over ons (`#over-ons`) — "een relevante kerk onmisbaar voor *haar omgeving.*"
 - About-lead: grid `.7fr 1.3fr`, gap 60, beide kolommen horizontaal én verticaal gecentreerd. Links `over-ons-3.JPG` aspect 4/5 (≤880px 16/10), rechts lead-tekst gecentreerd.
 - Pillars: 3 kolommen met dunne scheidingslijnen, padding 48/36/56, min-height 280, hover bg #fafafa. Nummer, kernwoord (800 clamp(34px,3.6vw,56px)): connect. / grow. / impact., omschrijving 18px.
 
@@ -92,7 +92,7 @@ Gebruik CSS Modules of Tailwind (met de tokens hieronder als theme). Klassenamen
 ### 04 · socials (`#socials`) — "volg ons *overal.*"
 - 4 kolommen (≤980px 2, ≤520px 1), cards padding 28, min-height 200, radius 18. Hover: hele card zwart, tekst wit, pijl roteert -45deg.
 - Boven: platformicoon (22px, #bbb → wit bij hover) + platformnaam; pijl rechts. Onder: handle (700 24px) + subregel (14px #9a9a9a).
-- Volgorde: YouTube "LIFEHOUSE Nederland" (livestream volgen en terugzien) → `youtube.com/@GKPBNederland/streams` · Facebook "LIFEHOUSE Amsterdam" · Instagram "@lifehouseams" · YouTube "LFHS Worship". Alle extern, nieuw tabblad.
+- Volgorde: YouTube "LIFEHOUSE Amsterdam" (livestream volgen en terugzien) → `youtube.com/@LIFEHOUSEAmsterdam/streams` · Facebook "LIFEHOUSE Amsterdam" · Instagram "@lifehouseams" · YouTube "LFHS Worship". Alle extern, nieuw tabblad.
 
 ### 05 · geven (`#geven`) — "samen *bouwen.*"
 - Intro (lead-stijl, max 900px) met referentie "(1 Petrus 4:10)" in #888.
