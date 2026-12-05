@@ -13,7 +13,7 @@ const manrope = Manrope({
 const siteUrl = "https://lifehouse.nl";
 
 const description =
-  "LIFEHOUSE Amsterdam is een Christelijk evangelische kerk met Indonesische roots, waar elke generatie welkom is. Elke zondag om 10:30u in Amsterdam Zuidoost.";
+  "LIFEHOUSE Amsterdam is een Christelijk evangelische kerk met Indonesische roots, waar elke generatie welkom is. Elke zondag om 10:30u in Amsterdam Overamstel.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -68,7 +68,7 @@ const jsonLd = {
   sameAs: [
     "https://www.instagram.com/lifehouseams/",
     "https://www.facebook.com/lifehouse.amsterdam",
-    "https://www.youtube.com/@GKPBNederland/streams",
+    site.livestreamUrl,
   ],
 };
 

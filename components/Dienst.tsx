@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { dienstRows } from "@/content/site";
+import { dienstRows, site } from "@/content/site";
 import { renderText } from "@/lib/emphasis";
 import styles from "./Dienst.module.css";
 
@@ -32,7 +32,13 @@ export default function Dienst() {
           ))}
         </dl>
 
-        <div className={styles.card}>
+        <a
+          href={site.livestreamUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label="Live op zondag — bekijk de YouTube livestream"
+          className={styles.card}
+        >
           <Image
             src="/assets/dienst-3.jpg"
             alt="LIFEHOUSE zondagdienst — gezamenlijke worship"
@@ -44,7 +50,7 @@ export default function Dienst() {
             <span className={styles.live} />
             Live op zondag
           </span>
-        </div>
+        </a>
       </div>
     </section>
   );

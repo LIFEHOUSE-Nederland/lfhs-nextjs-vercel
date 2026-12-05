@@ -11,7 +11,7 @@ export const site = {
   shortAddress: "Joan Muyskenweg 20, Amsterdam",
   blogUrl: "https://www.lifehouse.nl/blog/",
   privacyUrl: "https://www.lifehouse.nl/privacyverklaring/",
-  livestreamUrl: "https://www.youtube.com/@GKPBNederland/streams",
+  livestreamUrl: "https://www.youtube.com/@LIFEHOUSEAmsterdam/streams",
   iban: "NL71 INGB 0005 5114 46",
   ibanPlain: "NL71INGB0005511446",
 } as const;
@@ -73,7 +73,7 @@ export const heroSlides: HeroSlide[] = [
       [{ text: "generatie.", style: "light" }],
     ],
     tag: "Zondag · 10:30u",
-    lede: "Een Christelijk evangelische kerk met Indonesische roots — waar verbinding, groei en impact samenkomen. Elke zondag in Amsterdam Zuidoost.",
+    lede: "Een Christelijk evangelische kerk met Indonesische roots — waar verbinding, groei en impact samenkomen. Elke zondag in Amsterdam Overamstel.",
     ctas: [
       { label: "Bezoek een dienst", href: "#dienst" },
       { label: "Over ons", href: "#over-ons", ghost: true },
@@ -210,7 +210,7 @@ export type Social = {
 export const socials: Social[] = [
   {
     platform: "YouTube",
-    handle: "LIFEHOUSE Nederland",
+    handle: "LIFEHOUSE Amsterdam",
     sub: "Zondagdienst livestream volgen en terugzien",
     href: site.livestreamUrl,
   },
