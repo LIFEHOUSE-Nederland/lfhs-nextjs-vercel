@@ -1,7 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type TouchEvent,
+} from "react";
 import { heroSlides, site, type TitlePart } from "@/content/site";
 import { ArrowBackIcon, ArrowForwardIcon, ArrowRightIcon } from "./icons";
 import styles from "./Hero.module.css";
@@ -45,6 +53,7 @@ export default function Hero() {
   const [arrowsVisible, setArrowsVisible] = useState(false);
   const [autoplay, setAutoplay] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const goTo = useCallback((index: number) => {
     setCurrent((index + heroSlides.length) % heroSlides.length);
@@ -78,6 +87,30 @@ export default function Hero() {
     goTo(current + direction);
   }
 
+  // Horizontaal vegen wisselt slide; verticaal scrollen blijft ongestoord.
+  function handleTouchStart(event: TouchEvent) {
+    const touch = event.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(event: TouchEvent) {
+    const start = touchStartRef.current;
+    const touch = event.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+      navigate(dx < 0 ? 1 : -1);
+    }
+  }
+
+  function handleTouchCancel() {
+    touchStartRef.current = null;
+  }
+
   const segment = BAR_SEGMENTS[current];
 
   return (
@@ -102,7 +135,12 @@ export default function Hero() {
       </div>
 
       <section id="home" className={styles.hero} ref={heroRef} aria-label="Welkom">
-        <div className={styles.stage}>
+        <div
+          className={styles.stage}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
+        >
           {heroSlides.map((slide, index) => {
             const isActive = index === current;
             return (
@@ -179,6 +217,24 @@ export default function Hero() {
           />
           <div className={styles.meta}>
             <span>{site.shortAddress}</span>
+          </div>
+          <div className={styles.mobileArrows}>
+            <button
+              className={styles.mobileArrow}
+              type="button"
+              onClick={() => navigate(-1)}
+              aria-label="Vorige slide"
+            >
+              <ArrowBackIcon />
+            </button>
+            <button
+              className={styles.mobileArrow}
+              type="button"
+              onClick={() => navigate(1)}
+              aria-label="Volgende slide"
+            >
+              <ArrowForwardIcon />
+            </button>
           </div>
         </div>
       </section>
