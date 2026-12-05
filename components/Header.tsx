@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { navItems, scrollSpyIds } from "@/content/site";
 import Drawer from "./Drawer";
 import { MenuIcon } from "./icons";
@@ -10,6 +10,12 @@ import styles from "./Header.module.css";
 export default function Header() {
   const [activeSection, setActiveSection] = useState(scrollSpyIds[0]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+
+  const handleClose = useCallback(() => {
+    setMenuOpen(false);
+    menuBtnRef.current?.focus({ preventScroll: true });
+  }, []);
 
   // Scroll-spy: de sectie die het dichtst boven de leesrand ligt is actief.
   useEffect(() => {
@@ -52,17 +58,19 @@ export default function Header() {
         </nav>
 
         <button
+          ref={menuBtnRef}
           className={styles.menuBtn}
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
+          aria-controls="site-drawer"
         >
           <MenuIcon />
         </button>
       </header>
 
-      <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Drawer open={menuOpen} onClose={handleClose} activeSection={activeSection} />
     </>
   );
 }

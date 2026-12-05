@@ -29,7 +29,7 @@
 
 .nav {
   display: flex;
-  gap: 36px;
+  gap: clamp(20px, 2.5vw, 36px);
   align-items: center;
 }
 
