@@ -9,7 +9,7 @@ export default function OverOns() {
       <div className="section-head">
         <p className="section-no">02 · over ons</p>
         <h2 className="h2">
-          een familie
+          een relevante kerk
           <br />
           onmisbaar voor <span className="lt">haar omgeving.</span>
         </h2>
