@@ -6,6 +6,10 @@ out/
 npm-debug.log*
 tsconfig.tsbuildinfo
 
+# Door Next gegenereerd: bevat de distDir en verschilt dus tussen dev en build.
+# Next regenereert het bij `next dev`, `next build` en `next typegen`.
+next-env.d.ts
+
 # Secrets — nooit committen
 .env
 .env.*
