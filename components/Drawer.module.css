@@ -15,6 +15,7 @@
   border: 0;
   padding: 0;
   cursor: pointer;
+  touch-action: none;
 }
 
 .panel {
@@ -23,7 +24,6 @@
   top: 0;
   bottom: 0;
   width: min(440px, 90vw);
-  max-height: 100dvh;
   background: #fff;
   transform: translateX(100%);
   transition: transform 0.35s cubic-bezier(0.7, 0.05, 0.2, 1);
@@ -55,7 +55,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(14px, 2.4vh, 22px) var(--pad-x);
+  padding: clamp(14px, 2.2vh, 22px) var(--pad-x);
+  padding: clamp(14px, 2.2dvh, 22px) var(--pad-x);
 }
 
 .brand {
@@ -96,22 +97,33 @@
 }
 
 .nav {
-  padding: clamp(12px, 2.5vh, 24px) var(--pad-x) max(clamp(20px, 3.5vh, 36px), env(safe-area-inset-bottom));
+  padding: clamp(8px, 2vh, 24px) var(--pad-x)
+    calc(clamp(20px, 3vh, 36px) + env(safe-area-inset-bottom));
+  padding: clamp(8px, 2dvh, 24px) var(--pad-x)
+    calc(clamp(20px, 3dvh, 36px) + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: clamp(2px, 0.6vh, 6px);
+  gap: clamp(0px, 0.5vh, 6px);
+  gap: clamp(0px, 0.5dvh, 6px);
   flex: 1 0 auto;
 }
 
 .nav a {
-  font-size: clamp(22px, 3.6vh, 32px);
+  font-size: clamp(20px, min(6vw, 3.2vh), 32px);
+  font-size: clamp(20px, min(6vw, 3.2dvh), 32px);
+  line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.03em;
-  padding: clamp(9px, 1.5vh, 14px) 0;
+  padding: clamp(10px, 1.4vh, 14px) 0;
+  padding: clamp(10px, 1.4dvh, 14px) 0;
   display: flex;
   align-items: center;
   gap: 14px;
   border-bottom: 1px solid var(--line);
+}
+
+.nav a:last-child {
+  border-bottom: 0;
 }
 
 .nav a .n {
@@ -120,8 +132,33 @@
   color: #9a9a9a;
   letter-spacing: 0.06em;
   width: 28px;
+  flex: none;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a.active,
+.nav a.active .n {
   color: var(--red);
+}
+
+.extIcon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: #9a9a9a;
+  flex: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav a:hover .extIcon {
+  color: var(--red);
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg,
+  .panel,
+  .extIcon {
+    transition: none;
+  }
 }

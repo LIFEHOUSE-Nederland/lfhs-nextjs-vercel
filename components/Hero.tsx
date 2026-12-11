@@ -84,7 +84,8 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  function onTouchStart(event: TouchEvent<HTMLDivElement>) {
+  // Horizontaal vegen wisselt slide; verticaal scrollen blijft ongestoord.
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
     if (event.touches.length !== 1) {
       touchStartRef.current = null;
       return;
@@ -93,21 +94,20 @@ export default function Hero() {
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   }
 
-  function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
     const start = touchStartRef.current;
-    touchStartRef.current = null;
-    if (!start || event.changedTouches.length === 0) return;
-
     const touch = event.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-
-    // Alleen reageren op een duidelijke horizontale swipe, zodat verticaal scrollen nooit hapert.
-    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
-    navigate(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      navigate(dx < 0 ? 1 : -1);
+    }
   }
 
-  function onTouchCancel() {
+  function handleTouchCancel() {
     touchStartRef.current = null;
   }
 
@@ -137,9 +137,9 @@ export default function Hero() {
       <section id="home" className={styles.hero} ref={heroRef} aria-label="Welkom">
         <div
           className={styles.stage}
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
-          onTouchCancel={onTouchCancel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
         >
           {heroSlides.map((slide, index) => {
             const isActive = index === current;
@@ -217,6 +217,24 @@ export default function Hero() {
           />
           <div className={styles.meta}>
             <span>{site.shortAddress}</span>
+          </div>
+          <div className={styles.mobileArrows}>
+            <button
+              className={styles.mobileArrow}
+              type="button"
+              onClick={() => navigate(-1)}
+              aria-label="Vorige slide"
+            >
+              <ArrowBackIcon />
+            </button>
+            <button
+              className={styles.mobileArrow}
+              type="button"
+              onClick={() => navigate(1)}
+              aria-label="Volgende slide"
+            >
+              <ArrowForwardIcon />
+            </button>
           </div>
         </div>
       </section>

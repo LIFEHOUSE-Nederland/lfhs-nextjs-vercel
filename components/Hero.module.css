@@ -195,12 +195,6 @@
   height: 18px;
 }
 
-@media (max-width: 880px) {
-  .arrows {
-    display: none;
-  }
-}
-
 /* ===== Hero foot ===== */
 .foot {
   display: flex;
@@ -250,4 +244,66 @@
   gap: 24px;
   color: #666;
   font-weight: 500;
+}
+
+.mobileArrows {
+  display: none;
+}
+
+.mobileArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mobileArrow:active {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .mobileArrow:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
+.mobileArrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 880px) {
+  .arrows {
+    display: none;
+  }
+
+  .foot {
+    gap: 16px;
+    padding-top: 24px;
+    margin-top: 28px;
+  }
+
+  .bar {
+    max-width: none;
+  }
+
+  .meta {
+    display: none;
+  }
+
+  .mobileArrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
 }
