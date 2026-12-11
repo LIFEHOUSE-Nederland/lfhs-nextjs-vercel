@@ -6,11 +6,13 @@
 export const site = {
   name: "LIFEHOUSE Amsterdam",
   email: "hello@lifehouse.nl",
+  financeEmail: "finance@lifehouse.nl",
   street: "Joan Muyskenweg 20",
   city: "1096 CJ Amsterdam",
   shortAddress: "Joan Muyskenweg 20, Amsterdam",
   blogUrl: "https://www.lifehouse.nl/blog/",
   privacyUrl: "https://www.lifehouse.nl/privacyverklaring/",
+  anbiUrl: "/anbi/",
   livestreamUrl: "https://www.youtube.com/@LIFEHOUSEAmsterdam/streams",
   iban: "NL71 INGB 0005 5114 46",
   ibanPlain: "NL71INGB0005511446",

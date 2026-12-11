@@ -1,12 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type TouchEvent,
+} from "react";
 import { heroSlides, site, type TitlePart } from "@/content/site";
 import { ArrowBackIcon, ArrowForwardIcon, ArrowRightIcon } from "./icons";
 import styles from "./Hero.module.css";
 
 const AUTOPLAY_MS = 7000;
+const SWIPE_THRESHOLD_PX = 40;
 
 /** Breedte van elk segment in de voortgangsbalk (som = 100%). */
 const BAR_SEGMENTS = [
@@ -45,9 +54,11 @@ export default function Hero() {
   const [arrowsVisible, setArrowsVisible] = useState(false);
   const [autoplay, setAutoplay] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const goTo = useCallback((index: number) => {
-    setCurrent((index + heroSlides.length) % heroSlides.length);
+  const navigate = useCallback((direction: -1 | 1) => {
+    setAutoplay(false);
+    setCurrent((index) => (index + direction + heroSlides.length) % heroSlides.length);
   }, []);
 
   // Auto-advance; stopt zodra de bezoeker zelf navigeert.
@@ -73,9 +84,31 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  function navigate(direction: -1 | 1) {
-    setAutoplay(false);
-    goTo(current + direction);
+  function onTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (event.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || event.changedTouches.length === 0) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    // Alleen reageren op een duidelijke horizontale swipe, zodat verticaal scrollen nooit hapert.
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+    navigate(dx < 0 ? 1 : -1);
+  }
+
+  function onTouchCancel() {
+    touchStartRef.current = null;
   }
 
   const segment = BAR_SEGMENTS[current];
@@ -102,7 +135,12 @@ export default function Hero() {
       </div>
 
       <section id="home" className={styles.hero} ref={heroRef} aria-label="Welkom">
-        <div className={styles.stage}>
+        <div
+          className={styles.stage}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchCancel}
+        >
           {heroSlides.map((slide, index) => {
             const isActive = index === current;
             return (

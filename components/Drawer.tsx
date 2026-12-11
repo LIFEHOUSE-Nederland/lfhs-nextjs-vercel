@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { drawerItems, site } from "@/content/site";
+import { drawerItems } from "@/content/site";
 import { CloseIcon } from "./icons";
 import styles from "./Drawer.module.css";
 
@@ -12,6 +14,8 @@ type DrawerProps = {
 };
 
 export default function Drawer({ open, onClose }: DrawerProps) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -19,7 +23,7 @@ export default function Drawer({ open, onClose }: DrawerProps) {
   useEffect(() => {
     if (!open) return;
 
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -80,23 +84,32 @@ export default function Drawer({ open, onClose }: DrawerProps) {
         </div>
 
         <nav className={styles.nav} aria-label="Volledig menu">
-          {drawerItems.map((item, index) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={onClose}
-              {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
-            >
-              <span className={styles.n}>{String(index + 1).padStart(2, "0")}</span>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+          {drawerItems.map((item, index) => {
+            const href = !isHome && item.href.startsWith("#") ? `/${item.href}` : item.href;
+            const num = <span className={styles.n}>{String(index + 1).padStart(2, "0")}</span>;
 
-        <div className={styles.foot}>
-          <span>{site.email}</span>
-          <span>{site.shortAddress}</span>
-        </div>
+            if (item.external || (isHome && item.href.startsWith("#"))) {
+              return (
+                <a
+                  key={item.label}
+                  href={href}
+                  onClick={onClose}
+                  {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+                >
+                  {num}
+                  {item.label}
+                </a>
+              );
+            }
+
+            return (
+              <Link key={item.label} href={href} onClick={onClose}>
+                {num}
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
       </aside>
     </div>
   );
