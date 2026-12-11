@@ -15,6 +15,7 @@ import { ArrowBackIcon, ArrowForwardIcon, ArrowRightIcon } from "./icons";
 import styles from "./Hero.module.css";
 
 const AUTOPLAY_MS = 7000;
+const SWIPE_THRESHOLD_PX = 40;
 
 /** Breedte van elk segment in de voortgangsbalk (som = 100%). */
 const BAR_SEGMENTS = [
@@ -55,8 +56,9 @@ export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const goTo = useCallback((index: number) => {
-    setCurrent((index + heroSlides.length) % heroSlides.length);
+  const navigate = useCallback((direction: -1 | 1) => {
+    setAutoplay(false);
+    setCurrent((index) => (index + direction + heroSlides.length) % heroSlides.length);
   }, []);
 
   // Auto-advance; stopt zodra de bezoeker zelf navigeert.
@@ -82,19 +84,17 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  function navigate(direction: -1 | 1) {
-    setAutoplay(false);
-    goTo(current + direction);
-  }
-
   // Horizontaal vegen wisselt slide; verticaal scrollen blijft ongestoord.
-  function handleTouchStart(event: TouchEvent) {
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (event.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
     const touch = event.touches[0];
-    if (!touch) return;
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   }
 
-  function handleTouchEnd(event: TouchEvent) {
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
     const start = touchStartRef.current;
     const touch = event.changedTouches[0];
     touchStartRef.current = null;
@@ -102,7 +102,7 @@ export default function Hero() {
 
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
       navigate(dx < 0 ? 1 : -1);
     }
   }

@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/geven",
+      "destination": "/anbi/",
+      "permanent": true
+    },
+    {
+      "source": "/geven/",
+      "destination": "/anbi/",
+      "permanent": true
+    }
+  ]
+}

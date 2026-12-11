@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { drawerItems } from "@/content/site";
 import { ArrowUpRightIcon, CloseIcon } from "./icons";
@@ -13,6 +15,8 @@ type DrawerProps = {
 };
 
 export default function Drawer({ open, onClose, activeSection }: DrawerProps) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -21,7 +25,7 @@ export default function Drawer({ open, onClose, activeSection }: DrawerProps) {
     if (!open) return;
 
     panelRef.current?.scrollTo({ top: 0 });
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
 
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
@@ -87,20 +91,35 @@ export default function Drawer({ open, onClose, activeSection }: DrawerProps) {
 
         <nav className={styles.nav} aria-label="Volledig menu">
           {drawerItems.map((item, index) => {
-            const isActive = Boolean(activeSection && item.href === `#${activeSection}`);
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={onClose}
-                className={isActive ? styles.active : undefined}
-                aria-current={isActive ? "true" : undefined}
-                {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
-              >
+            const href = !isHome && item.href.startsWith("#") ? `/${item.href}` : item.href;
+            const isActive = Boolean(isHome && activeSection && item.href === `#${activeSection}`);
+            const content = (
+              <>
                 <span className={styles.n}>{String(index + 1).padStart(2, "0")}</span>
                 <span>{item.label}</span>
                 {item.external ? <ArrowUpRightIcon className={styles.extIcon} /> : null}
-              </a>
+              </>
+            );
+
+            if (item.external || (isHome && item.href.startsWith("#"))) {
+              return (
+                <a
+                  key={item.label}
+                  href={href}
+                  onClick={onClose}
+                  className={isActive ? styles.active : undefined}
+                  aria-current={isActive ? "true" : undefined}
+                  {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+                >
+                  {content}
+                </a>
+              );
+            }
+
+            return (
+              <Link key={item.label} href={href} onClick={onClose}>
+                {content}
+              </Link>
             );
           })}
         </nav>

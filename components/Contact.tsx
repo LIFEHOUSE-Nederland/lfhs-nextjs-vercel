@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { ArrowRightIcon } from "./icons";
 import styles from "./Contact.module.css";
@@ -62,7 +63,7 @@ export default function Contact() {
           <a href={site.privacyUrl} target="_blank" rel="noopener">
             Privacy
           </a>
-          <a href="#geven">ANBI</a>
+          <Link href={site.anbiUrl}>ANBI</Link>
         </span>
       </div>
     </section>

@@ -1,0 +1,244 @@
+.hero {
+  padding-top: calc(64px + clamp(44px, 6vw, 88px));
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 36px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.backLink:hover {
+  color: var(--ink);
+  transform: translateX(-2px);
+}
+
+.backLink svg {
+  width: 16px;
+  height: 16px;
+}
+
+.intro {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  max-width: 880px;
+  margin-bottom: 56px;
+  text-wrap: pretty;
+}
+
+.intro strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .overviewGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.metaList {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.metaRow {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+@media (max-width: 600px) {
+  .metaRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+  }
+}
+
+.metaList dt {
+  font-weight: 600;
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.metaList dd {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metaList dd a {
+  border-bottom: 1px solid #ddd;
+  transition: border-color 0.2s ease;
+}
+
+.metaList dd a:hover {
+  border-color: var(--ink);
+}
+
+.metaList dd small {
+  display: block;
+  color: #777;
+  font-weight: 400;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.copyWrap {
+  margin-top: 12px;
+}
+
+.docsCard {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 36px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .docsCard {
+    padding: 26px;
+  }
+}
+
+.cardLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.cardTitle {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.cardText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.docList {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+
+.docList li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.docList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.cardActions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cardHint {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.45;
+}
+
+.periodicCard {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  background: #fff;
+}
+
+@media (max-width: 880px) {
+  .periodicCard {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px;
+  }
+}
+
+.periodicText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.periodicText p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.periodicText a {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+}
+
+.periodicText a:hover {
+  border-color: var(--ink);
+}
+
+.periodicActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 880px) {
+  .periodicActions {
+    justify-content: flex-start;
+  }
+}

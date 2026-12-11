@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import CopyIban from "./CopyIban";
+import { ArrowRightIcon } from "./icons";
 import styles from "./Geven.module.css";
 
 export default function Geven() {
@@ -25,6 +27,12 @@ export default function Geven() {
           <div className={styles.row}>
             <span className={styles.small}>t.n.v. LIFEHOUSE Amsterdam</span>
             <CopyIban />
+          </div>
+          <div className={styles.anbiRow}>
+            <Link href={site.anbiUrl} className={styles.anbiLink}>
+              ANBI-gegevens &amp; documenten
+              <ArrowRightIcon />
+            </Link>
           </div>
         </div>
 
